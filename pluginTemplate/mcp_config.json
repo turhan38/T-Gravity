@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "t-gravity": {
+      "command": "{{PYTHON_EXECUTABLE}}",
+      "args": [
+        "${PLUGIN_ROOT}/src/mcpServer.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PLUGIN_DATA": "${PLUGIN_DATA}",
+        "LOCAL_AI_APP_HTML": "${PLUGIN_ROOT}/ui/dist/tGravityApp.html"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node / MCP App UI build artifacts
+ui/node_modules/
+ui/dist/
+npm-debug.log*
+
+# Runtime data and logs
+data/
+*.log
+
+# Personal notes and OS files
+.DS_Store
+Thumbs.db

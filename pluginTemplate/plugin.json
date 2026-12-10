@@ -1,0 +1,11 @@
+{
+  "name": "t-gravity",
+  "displayName": "T-Gravity",
+  "description": "Local Ollama AI agent plugin for Antigravity — 0 cloud quota via PreInvocation hook and embedded MCP App side panel.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "!local status",
+    "!local Inspect this workspace and summarize its architecture",
+    "!local on"
+  ]
+}

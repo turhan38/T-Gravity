@@ -1,0 +1,11 @@
+{
+  "t-gravity-router": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "{{PYTHON_EXECUTABLE}} ./src/hookEntrypoint.py",
+        "timeout": 600
+      }
+    ]
+  }
+}

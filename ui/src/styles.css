@@ -1,0 +1,652 @@
+/* T-Gravity (Local Ollama) MCP App UI Styles */
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-background-primary, #13151a);
+  color: var(--color-text-primary, #eceef2);
+  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.appShell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 460px;
+  max-height: 100vh;
+  overflow: hidden;
+  background: var(--color-background-primary, #13151a);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--color-background-secondary, #1b1e26);
+  border-bottom: 1px solid var(--color-border-primary, #2c313d);
+  flex-wrap: wrap;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brandTitle {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-text-primary, #eceef2);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--color-background-tertiary, #232732);
+  color: var(--color-text-secondary, #aeb6c4);
+  border: 1px solid var(--color-border-primary, #2c313d);
+}
+
+.statusBadge.online {
+  background: var(--color-background-success, rgba(34, 197, 94, 0.14));
+  color: var(--color-text-success, #4ade80);
+  border-color: var(--color-border-success, rgba(74, 222, 128, 0.35));
+}
+
+.statusBadge.offline {
+  background: var(--color-background-danger, rgba(239, 68, 68, 0.14));
+  color: var(--color-text-danger, #f87171);
+  border-color: var(--color-border-danger, rgba(248, 113, 113, 0.35));
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.controlStrip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--color-background-secondary, #1b1e26);
+  border-bottom: 1px solid var(--color-border-primary, #2c313d);
+  flex-wrap: wrap;
+}
+
+.controlField {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.selectInput,
+.textInput {
+  background: var(--color-background-primary, #13151a);
+  color: var(--color-text-primary, #eceef2);
+  border: 1px solid var(--color-border-primary, #303645);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+
+.selectInput:focus,
+.textInput:focus,
+.promptTextarea:focus {
+  border-color: var(--color-ring-info, #60a5fa);
+}
+
+.workspaceSelect {
+  max-width: 170px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-primary, #323846);
+  background: var(--color-background-tertiary, #242834);
+  color: var(--color-text-primary, #eceef2);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.12s ease, background 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btnPrimary {
+  background: var(--color-background-info, #2563eb);
+  color: var(--color-text-inverse, #ffffff);
+  border-color: transparent;
+}
+
+.btnSuccess {
+  background: var(--color-background-success, #16a34a);
+  color: var(--color-text-inverse, #ffffff);
+  border-color: transparent;
+}
+
+.btnDanger {
+  background: var(--color-background-danger, #dc2626);
+  color: var(--color-text-inverse, #ffffff);
+  border-color: transparent;
+}
+
+.btnActive {
+  background: var(--color-background-success, rgba(34, 197, 94, 0.18));
+  color: var(--color-text-success, #4ade80);
+  border-color: var(--color-border-success, rgba(74, 222, 128, 0.45));
+}
+
+.settingsDrawer {
+  padding: 10px 12px;
+  background: var(--color-background-tertiary, #20242f);
+  border-bottom: 1px solid var(--color-border-primary, #303645);
+  display: grid;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.settingsDrawer.hidden {
+  display: none;
+}
+
+.settingsGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.settingsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settingsLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary, #aeb6c4);
+}
+
+.pullRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.pullRow .textInput {
+  flex: 1;
+}
+
+.presetChips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.chipBtn {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid var(--color-border-primary, #323846);
+  background: var(--color-background-secondary, #1b1e26);
+  color: var(--color-text-secondary, #aeb6c4);
+  cursor: pointer;
+}
+
+.chipBtn:hover {
+  color: var(--color-text-primary, #eceef2);
+}
+
+.settingsActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.toastBanner {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: var(--color-background-info, rgba(59, 130, 246, 0.14));
+  color: var(--color-text-info, #93c5fd);
+  border-bottom: 1px solid var(--color-border-info, rgba(96, 165, 250, 0.35));
+}
+
+.toastBanner.error {
+  background: var(--color-background-danger, rgba(239, 68, 68, 0.15));
+  color: var(--color-text-danger, #fca5a5);
+  border-bottom-color: var(--color-border-danger, rgba(248, 113, 113, 0.35));
+}
+
+.toastBanner.hidden {
+  display: none;
+}
+
+.chatStream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emptyState {
+  margin: auto;
+  max-width: 390px;
+  text-align: center;
+  color: var(--color-text-secondary, #9aa3b2);
+  padding: 16px;
+  border: 1px dashed var(--color-border-primary, #303645);
+  border-radius: 10px;
+  background: var(--color-background-secondary, #181b22);
+}
+
+.messageCard {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-primary, #2c313d);
+  background: var(--color-background-secondary, #1b1e26);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.messageCard.user {
+  align-self: flex-end;
+  max-width: 90%;
+  background: var(--color-background-tertiary, #242938);
+}
+
+.messageCard.assistant {
+  align-self: stretch;
+}
+
+.messageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary, #9aa3b2);
+}
+
+.messageBody {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+}
+
+.detailsBox {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--color-background-primary, #13151a);
+  border: 1px solid var(--color-border-primary, #2c313d);
+  font-size: 12px;
+}
+
+.detailsBox summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-text-secondary, #aeb6c4);
+  user-select: none;
+}
+
+.thinkingBody {
+  margin-top: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  color: var(--color-text-secondary, #aeb6c4);
+  padding-right: 4px;
+}
+
+.chatStreamSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chatStreamSection:empty {
+  display: none;
+}
+
+.toolList {
+  margin: 6px 0 0 0;
+  padding-left: 16px;
+}
+
+.diffPre {
+  margin: 6px 0 0 0;
+  padding: 8px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  background: var(--color-background-secondary, #181b22);
+}
+
+.approvalCard {
+  margin: 0 12px 8px 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--color-background-warning, rgba(245, 158, 11, 0.14));
+  border: 1px solid var(--color-border-warning, rgba(245, 158, 11, 0.45));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.approvalCard.hidden {
+  display: none;
+}
+
+.approvalCommand {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--color-background-primary, #13151a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.approvalActions {
+  display: flex;
+  gap: 8px;
+}
+
+.telemetryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 12px;
+  background: var(--color-background-tertiary, #1c2029);
+  border-top: 1px solid var(--color-border-primary, #2c313d);
+  font-size: 11px;
+  color: var(--color-text-secondary, #aeb6c4);
+  flex-wrap: wrap;
+}
+
+.telemetryGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.telemetryItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ctxBarTrack {
+  display: inline-block;
+  width: 56px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-background-primary, #13151a);
+  border: 1px solid var(--color-border-primary, #303645);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.ctxBarFill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--color-background-info, #3b82f6);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.ctxBarFill.warn {
+  background: var(--color-text-warning, #f59e0b);
+}
+
+.ctxBarFill.danger {
+  background: var(--color-text-danger, #ef4444);
+}
+
+.vramPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--color-border-primary, #323846);
+  background: var(--color-background-secondary, #1b1e26);
+  color: var(--color-text-secondary, #aeb6c4);
+}
+
+.vramPill.gpuFull {
+  background: var(--color-background-success, rgba(34, 197, 94, 0.14));
+  color: var(--color-text-success, #4ade80);
+  border-color: var(--color-border-success, rgba(74, 222, 128, 0.35));
+}
+
+.vramPill.gpuPartial {
+  background: var(--color-background-warning, rgba(245, 158, 11, 0.14));
+  color: var(--color-text-warning, #fbbf24);
+  border-color: var(--color-border-warning, rgba(245, 158, 11, 0.4));
+}
+
+.vramPill.cpuOnly {
+  background: var(--color-background-danger, rgba(239, 68, 68, 0.14));
+  color: var(--color-text-danger, #f87171);
+  border-color: var(--color-border-danger, rgba(248, 113, 113, 0.4));
+}
+
+.composer {
+  padding: 10px 12px;
+  background: var(--color-background-secondary, #1b1e26);
+  border-top: 1px solid var(--color-border-primary, #2c313d);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promptTextarea {
+  width: 100%;
+  min-height: 62px;
+  max-height: 160px;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-primary, #303645);
+  background: var(--color-background-primary, #13151a);
+  color: var(--color-text-primary, #eceef2);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.composerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.composerLeft,
+.composerRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shortcutHint {
+  font-size: 11px;
+  color: var(--color-text-tertiary, #7d8594);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  border: 1px solid var(--color-border-primary, #3b4252);
+  background: var(--color-background-tertiary, #242834);
+  font-family: inherit;
+}
+
+.checkpointBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--color-border-primary, #2e3442);
+}
+
+.checkpointBadge {
+  font-size: 11px;
+  color: var(--color-text-secondary, #aeb6c4);
+}
+
+.checkpointBtn {
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.fileDiffHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.fileDiffPath {
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--color-text-secondary, #aeb6c4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkpointDrawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.checkpointCheckLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--color-text-secondary, #aeb6c4);
+  cursor: pointer;
+}
+
+.checkpointList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.checkpointEmpty {
+  font-size: 12px;
+  color: var(--color-text-secondary, #aeb6c4);
+  padding: 6px 2px;
+}
+
+.checkpointRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-primary, #2c313d);
+  background: var(--color-background-primary, #13151a);
+}
+
+.checkpointRow.reverted {
+  opacity: 0.72;
+}
+
+.checkpointRowMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.checkpointRowTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-primary, #e4e8f0);
+}
+
+.checkpointRowPreview {
+  font-size: 11px;
+  color: var(--color-text-secondary, #9aa4b5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkpointRowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.hidden {
+  display: none !important;
+}
